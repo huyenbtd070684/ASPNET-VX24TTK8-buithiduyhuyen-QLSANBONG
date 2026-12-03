@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0">
+	<siteMapNode title="GreenField" description="Website quản lý sân bóng đá mini">
+		<siteMapNode url="~/Default.aspx"      title="Trang chủ"         description="Trang chủ GreenField" />
+		<siteMapNode url="~/DanhSachSan.aspx"  title="Danh sách sân"     description="Xem và tìm kiếm sân" />
+		<siteMapNode url="~/TraCuu.aspx"       title="Tra cứu giờ trống" description="Tra cứu khung giờ còn trống" />
+		<siteMapNode url="~/LichSuDatSan.aspx" title="Lịch sử đặt sân"   description="Các đơn đặt sân của tôi" />
+	</siteMapNode>
+</siteMap>

@@ -1,0 +1,50 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="QLSanBong.Admin.Admin" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Quản trị - GreenField</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <style>
+        .qt-khung { display: flex; min-height: calc(100vh - 60px); }
+        .qt-menu { width: 220px; background: #145f2c; padding-top: 12px; flex-shrink: 0; }
+        .qt-menu a { display: block; color: #fff; padding: 12px 20px; text-decoration: none; font-weight: 600; }
+        .qt-menu a:hover { background: #2e9e52; }
+        .qt-menu .dang-chon { background: #2e9e52; }
+        .qt-noi-dung { flex: 1; padding: 24px; }
+        .qt-the { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+        .luoi td .nut { padding: 4px 10px; font-size: 13px; }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="dau-trang">
+            <div class="dau-trang-trong" style="max-width:none">
+                <a class="logo" href="~/Admin/Default.aspx" runat="server">Green<span>Field</span> · Quản trị</a>
+                <div class="tai-khoan">
+                    Xin chào, <b><asp:Literal ID="litHoTen" runat="server" /></b>
+                    <a href="~/Default.aspx" runat="server">Về trang web</a>
+                    <asp:LinkButton ID="lnkDangXuat" runat="server" OnClick="lnkDangXuat_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+                </div>
+            </div>
+        </div>
+
+        <div class="qt-khung">
+            <div class="qt-menu">
+                <asp:HyperLink ID="lnkTongQuan" runat="server" NavigateUrl="~/Admin/Default.aspx">Tổng quan</asp:HyperLink>
+                <asp:HyperLink ID="lnkDonDatSan" runat="server" NavigateUrl="~/Admin/DonDatSan.aspx">Đơn đặt sân</asp:HyperLink>
+                <asp:HyperLink ID="lnkQuanLySan" runat="server" NavigateUrl="~/Admin/QuanLySan.aspx">Quản lý sân</asp:HyperLink>
+                <asp:HyperLink ID="lnkNguoiDung" runat="server" NavigateUrl="~/Admin/NguoiDung.aspx">Người dùng</asp:HyperLink>
+                <asp:HyperLink ID="lnkThongKe" runat="server" NavigateUrl="~/Admin/ThongKe.aspx">Thống kê</asp:HyperLink>
+            </div>
+            <div class="qt-noi-dung">
+                <div class="qt-the">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

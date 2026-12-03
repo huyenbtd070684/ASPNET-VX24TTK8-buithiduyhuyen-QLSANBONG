@@ -1,0 +1,49 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="QLSanBong.Site" %>
+
+<!DOCTYPE html>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GreenField - Quản lý sân bóng đá mini</title>
+    <link href="~/Content/Site.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="dau-trang">
+            <div class="dau-trang-trong">
+                <a class="logo" href="~/Default.aspx" runat="server">Green<span>Field</span></a>
+                <div class="tai-khoan">
+                    <asp:PlaceHolder ID="phKhach" runat="server">
+                        <a href="~/DangNhap.aspx" runat="server">Đăng nhập</a>
+                        <a href="~/DangKy.aspx" runat="server">Đăng ký</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phThanhVien" runat="server" Visible="false">
+                        Xin chào, <b><asp:Literal ID="litHoTen" runat="server" /></b>
+                        <asp:HyperLink ID="lnkQuanTri" runat="server" NavigateUrl="~/Admin/Default.aspx" Visible="false">Quản trị</asp:HyperLink>
+                        <asp:LinkButton ID="lnkDangXuat" runat="server" OnClick="lnkDangXuat_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+                    </asp:PlaceHolder>
+                </div>
+            </div>
+        </div>
+
+        <div class="thanh-menu">
+            <div class="thanh-menu-trong">
+                <asp:SiteMapDataSource ID="smdsMenu" runat="server" ShowStartingNode="false" />
+                <asp:Menu ID="mnuChinh" runat="server" DataSourceID="smdsMenu"
+                    Orientation="Horizontal" CssClass="menu-chinh"
+                    StaticDisplayLevels="1" MaximumDynamicDisplayLevels="0" />
+            </div>
+        </div>
+
+        <div class="noi-dung">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+
+        <div class="chan-trang">
+            &copy; 2026 GreenField - Website quản lý sân bóng đá mini | Bùi Thị Duy Huyên - VX24TTK8
+        </div>
+    </form>
+</body>
+</html>
